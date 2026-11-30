@@ -6,7 +6,7 @@
 <title>CVC Minas Gerais | Lojas em MG</title>
 <meta name="description" content="Fale com a loja CVC mais perto de você em Minas Gerais. Atendimento pelo WhatsApp.">
 <meta name="theme-color" content="#0a00b4">
-<script data-goatcounter="https://cvcmg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://vjavictor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -389,7 +389,7 @@ renderList();
 
 /* ===== Estatísticas (GoatCounter): conta cliques em lojas, regiões, Grupo VIP e buscas ===== */
 function contar(caminho, titulo){
-  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:caminho, title:titulo, event:true}); }catch(e){}
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:"mg-"+caminho, title:"MG · "+titulo, event:true}); }catch(e){}
 }
 const slug = s => norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 listEl.addEventListener("click", e=>{
