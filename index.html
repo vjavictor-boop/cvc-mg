@@ -6,6 +6,7 @@
 <title>CVC Minas Gerais | Lojas em MG</title>
 <meta name="description" content="Fale com a loja CVC mais perto de você em Minas Gerais. Atendimento pelo WhatsApp.">
 <meta name="theme-color" content="#0a00b4">
+<script data-goatcounter="https://cvcmg.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -356,7 +357,7 @@ function card(l){
   const cta = ligar
     ? `<span class="store-cta tel">${telIcon}<span>Ligar</span></span>`
     : `<span class="store-cta">${waIcon}<span>WhatsApp</span></span>`;
-  return `<a class="store" href="${url}"${alvo} aria-label="${esc(l.nome)}, ${esc(l.cidade)}: ${ligar ? "ligar" : "abrir WhatsApp"}">
+  return `<a class="store" data-loja="${esc(l.nome + " (" + l.cidade + ")")}" href="${url}"${alvo} aria-label="${esc(l.nome)}, ${esc(l.cidade)}: ${ligar ? "ligar" : "abrir WhatsApp"}">
     <span class="store-ico">${pinIcon}</span>
     <span class="store-info"><span class="store-name">${esc(l.nome)}</span><span class="store-sub">${esc(l.cidade)}</span></span>
     ${cta}
@@ -385,6 +386,22 @@ qEl.addEventListener("input", renderList);
 
 renderChips();
 renderList();
+
+/* ===== Estatísticas (GoatCounter): conta cliques em lojas, regiões, Grupo VIP e buscas ===== */
+function contar(caminho, titulo){
+  try{ if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:caminho, title:titulo, event:true}); }catch(e){}
+}
+const slug = s => norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+listEl.addEventListener("click", e=>{
+  const a = e.target.closest(".store"); if(a) contar("loja-"+slug(a.dataset.loja), "Loja: "+a.dataset.loja);
+});
+chipsEl.addEventListener("click", e=>{
+  const b = e.target.closest(".chip"); if(b) contar("regiao-"+slug(b.dataset.r), "Região: "+b.dataset.r);
+});
+document.querySelector(".vip").addEventListener("click", ()=>contar("grupo-vip", "Grupo VIP"));
+qEl.addEventListener("change", ()=>{
+  const q = qEl.value.trim(); if(q) contar("busca-"+slug(q), "Busca: "+q);
+});
 </script>
 </body>
 </html>
